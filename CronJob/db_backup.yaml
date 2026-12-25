@@ -1,0 +1,30 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: db-backup
+spec:
+  schedule: "10 0 * * *"
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          containers:
+          - name: postgres
+            image: postgres:16
+            imagePullPolicy: IfNotPresent
+            volumeMounts:
+            - name: backup-volume
+              mountPath: /backups
+            command:
+            - /bin/sh
+            - -c
+            - pg_dump -h postgres -U notes notes > /backups/notes_$(date +%Y%m%d_%H%M%S).sql
+          volumes:
+          - name: backup-volume
+            persistentVolumeClaim:
+              claimName: backup-pvc
+          restartPolicy: OnFailure
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 3
+
+
