@@ -3,7 +3,7 @@ kind: CronJob
 metadata:
   name: db-backup
 spec:
-  schedule: "10 0 * * *"
+  schedule: "2 0 * * *"
   jobTemplate:
     spec:
       template:
@@ -16,6 +16,9 @@ spec:
             - name: backup-volume
               mountPath: /backups
             command:
+            - echo "Starting database backup..."
+            - ls -lh /backups
+            - echo "Running pg_dump..."
             - /bin/sh
             - -c
             - pg_dump -h postgres -U notes notes > /backups/notes_$(date +%Y%m%d_%H%M%S).sql

@@ -6,7 +6,7 @@ metadata:
     name: api-deploy
     app: demo-notes-app
 spec:
-  replicas: 1
+  replicas: 3
   selector:
     matchLabels:
       name: api-pod
