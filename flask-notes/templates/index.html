@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Flask Notes</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 720px; margin: 2rem auto; padding: 0 1rem; }
+    form.create { display: grid; gap: 0.75rem; margin-bottom: 2rem; }
+    input, textarea { width: 100%; padding: 0.6rem; font: inherit; box-sizing: border-box; }
+    button { padding: 0.5rem 0.9rem; cursor: pointer; }
+    .note { border: 1px solid #ddd; border-radius: 8px; padding: 1rem; margin-bottom: 1rem; }
+    .note-header { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+    .meta { color: #666; font-size: 0.85rem; margin-bottom: 0.5rem; }
+    .content { white-space: pre-wrap; margin: 0; }
+  </style>
+</head>
+<body>
+  <h1>Notes</h1>
+
+  <form class="create" method="post">
+    <input type="text" name="title" placeholder="Note title" required>
+    <textarea name="content" rows="4" placeholder="Write your note..." required></textarea>
+    <button type="submit">Add Note</button>
+  </form>
+
+  {% for note in notes %}
+    <article class="note">
+      <div class="note-header">
+        <h2>{{ note.title }}</h2>
+        <form method="post" action="{{ url_for('delete_note', note_id=note.id) }}">
+          <button type="submit">Delete</button>
+        </form>
+      </div>
+      <div class="meta">{{ note.created_at }}</div>
+      <p class="content">{{ note.content }}</p>
+    </article>
+  {% else %}
+    <p>No notes yet. Add your first one above.</p>
+  {% endfor %}
+</body>
+</html>

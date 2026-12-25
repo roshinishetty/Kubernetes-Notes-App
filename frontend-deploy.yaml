@@ -1,0 +1,27 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: frontend-deploy
+  labels:
+    name: frontend-deploy
+    app: demo-notes-app
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      name: frontend-pod
+      app: demo-notes-app
+  template:
+    metadata:
+      name: frontend-pod
+      labels:
+        name: frontend-pod
+        app: demo-notes-app
+    spec:
+      containers:
+      - name: frontend
+        image: notes-nginx:1.0
+        imagePullPolicy: Never
+        ports:
+          - containerPort: 80
+

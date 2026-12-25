@@ -1,0 +1,34 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: api-deploy
+  labels:
+    name: api-deploy
+    app: demo-notes-app
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      name: api-pod
+      app: demo-notes-app
+  template:
+    metadata:
+      name: api-pod
+      labels:
+        name: api-pod
+        app: demo-notes-app
+    spec:
+      containers:
+      - name: api
+        image: flask-notes:latest
+        imagePullPolicy: Never
+        # env:
+        #   - name: PGRST_DB_URI
+        #     value: "postgres://authenticator@postgres:5432/postgres"
+        #   - name: PGRST_DB_SCHEMAS
+        #     value: "public"
+        #   - name: PGRST_DB_ANON_ROLE
+        #     value: "web_anon"
+        #   - name: PGRST_SERVER_PORT
+        #     value: "3000"
+

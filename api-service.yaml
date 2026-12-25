@@ -1,0 +1,19 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: api
+  labels:
+    name: api
+    app: demo-notes-app
+spec:
+  selector:
+    name: api-pod
+    app: demo-notes-app
+  type: ClusterIP
+  ports:
+  - port: 80
+    targetPort: 5000
+    protocol: TCP
+
+
+
