@@ -13,10 +13,29 @@
     .note-header { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
     .meta { color: #666; font-size: 0.85rem; margin-bottom: 0.5rem; }
     .content { white-space: pre-wrap; margin: 0; }
+    form.search { display: flex; gap: 0.75rem; margin-bottom: 1.5rem; }
+    form.search input { flex: 1; width: auto; min-width: 0; }
+    form.search button { flex-shrink: 0; }
+    form.search .reset {
+      flex-shrink: 0;
+      padding: 0.5rem 0.9rem;
+      border: 1px solid #aaa;
+      border-radius: 2px;
+      color: #000;
+      background: #eee;
+      text-decoration: none;
+    }
   </style>
 </head>
 <body>
   <h1>Notes</h1>
+
+  <form class="search" method="get" action="{{ url_for('search_by_title') }}">
+    <input type="text" name="title_query" placeholder="Search notes by title..." required>
+    <button type="submit">Search</button>
+    <a class="reset" href="{{ url_for('index') }}">Reset</a>
+  </form>
+
 
   <form class="create" method="post">
     <input type="text" name="title" placeholder="Note title" required>

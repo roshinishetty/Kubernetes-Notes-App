@@ -6,7 +6,7 @@ metadata:
     name: api-deploy
     app: demo-notes-app
 spec:
-  replicas: 2
+  replicas: 1
   selector:
     matchLabels:
       name: api-pod
@@ -20,15 +20,21 @@ spec:
     spec:
       containers:
       - name: api
-        image: flask-notes:latest
+        image: flask-notes:v1.0
         imagePullPolicy: Never
-        # env:
-        #   - name: PGRST_DB_URI
-        #     value: "postgres://authenticator@postgres:5432/postgres"
-        #   - name: PGRST_DB_SCHEMAS
-        #     value: "public"
-        #   - name: PGRST_DB_ANON_ROLE
-        #     value: "web_anon"
-        #   - name: PGRST_SERVER_PORT
-        #     value: "3000"
+        env:
+          - name: DB_HOST
+            value: "postgres"
+          - name: DB_PORT
+            value: "5432"
+          - name: DB_NAME
+            value: "notes"
+          - name: DB_USER
+            value: "notes"
+          - name: DB_PASSWORD
+            value: "changeme"
+        ports:
+          - containerPort: 5000
+
+        
 
