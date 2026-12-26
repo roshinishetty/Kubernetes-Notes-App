@@ -18,6 +18,7 @@ spec:
       labels:
         name: postgres-pod
         app: demo-notes-app
+        role: postgres
     spec:
       containers:
       - name: postgres

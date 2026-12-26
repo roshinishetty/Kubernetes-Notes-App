@@ -17,6 +17,7 @@ spec:
       labels:
         name: frontend-pod
         app: demo-notes-app
+        role: frontend
     spec:
       containers:
       - name: frontend

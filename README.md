@@ -44,3 +44,31 @@ The frontend tier exposes the static html page thorugh its port, and this deploy
 Some debugging tips I learnt:
 1. If a service is not accessible by the next service calling it, check if its a DNS issue. If not, check if the IP and port are configured correctly. 
 2. For StatefulSets, dont apply changes, rather replace them with new config files.
+
+
+# Learnings:
+
+## Ingress
+
+1. Ingress exposes HTTP routes from outside the cluster to services within the cluster.
+2. Ingress controller can be running in a different namespace, but ingress should run within the namespace of the services. Ingress controller being primarily used for load-balancing traffic.
+3. In this app, ingress routes '/' to frontend service and '/notes' to api service.
+4. Verified by exposing Ingress Controller port to a local port and running curl commands to test the rules.
+5. Firstly if it doesn't work, verify if the ingress class is same for both the ingress and controller.
+6. Then, check if curl commands are reaching the controller at least.
+7. Find if the ingress is accepted by the controller through its logs.
+8. Verify the configuration - available in a file at ingress controller.
+`kubectl -n nginx-ingress exec deploy/nginx-ingress-controller -- \
+  cat /etc/nginx/conf.d/notes-notes-ingress.conf`
+9. If required, verify the services are running correctly by port-forwarding them to local and testing their endpoints.
+
+
+## Network Policies
+
+1. Network policies target the pods directly, not Deployments, StatefulSets or other entities, so labels should match.
+2. These policies specify they block everything on respective ingress and egress connections, except ones that qualify the filters.
+3. "To" port for both ingress and egress policies should always be the destination port. That is, for ingress, port of the same pod(s) and for egress, port of the destination pod(s).
+4. "To" port can be a bit confusing if the port and targtPort are not same on a service. It should always be the targetPort, even if the pod is sending traffic to port. Because Kubernetes forwards it to targetPort.
+5. Make sure to add CoreDNS in egress on backend services to resolve the naming.
+6. Debugging by creating temporary pods with specific labels and targeting the ports helps in pinpointing the issue.
+7. Network block always produces connection timeouts, connection refused, reset or no HTTP response only. 

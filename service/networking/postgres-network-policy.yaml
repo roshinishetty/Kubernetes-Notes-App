@@ -1,0 +1,22 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: postgres-network-policy
+  namespace: notes
+spec:
+  podSelector:
+    matchLabels:
+      role: postgres
+      app: demo-notes-app
+  policyTypes:
+  - Ingress
+  - Egress
+  ingress:
+  - from:
+    - podSelector:
+        matchLabels:
+          role: api
+          app: demo-notes-app
+    ports:
+    - protocol: TCP
+      port: 5432

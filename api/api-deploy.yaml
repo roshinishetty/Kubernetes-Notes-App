@@ -17,6 +17,7 @@ spec:
       labels:
         name: api-pod
         app: demo-notes-app
+        role: api
     spec:
       containers:
       - name: api
