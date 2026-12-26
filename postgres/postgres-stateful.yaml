@@ -26,15 +26,67 @@ spec:
           - containerPort: 5432
         env:
           - name: POSTGRES_USER
-            value: "notes"
+            valueFrom:
+              configMapKeyRef:
+                name: notes-app-config
+                key: POSTGRES_USER
           - name: POSTGRES_DB
-            value: "notes"
+            valueFrom:
+              configMapKeyRef:
+                name: notes-app-config
+                key: POSTGRES_DB
           - name: POSTGRES_PASSWORD
-            value: "changeme"
+            valueFrom:
+              secretKeyRef:
+                name: notes-app-secrets
+                key: POSTGRES_PASSWORD
           - name: PGDATA
-            value: /var/lib/postgresql/data/pgdata
+            valueFrom:
+              configMapKeyRef:
+                name: notes-app-config
+                key: PGDATA
           - name: POSTGRES_HOST_AUTH_METHOD
-            value: "trust"
+            valueFrom:
+              configMapKeyRef:
+                name: notes-app-config
+                key: POSTGRES_HOST_AUTH_METHOD
+        resources:
+          requests:
+            memory: "256Mi"
+            cpu: "250m"
+          limits:
+            memory: "512Mi"
+            cpu: "500m"
+        livenessProbe:
+          exec:
+            command:
+              - pg_isready
+              - -U
+              - $(POSTGRES_USER)
+              - -d
+              - $(POSTGRES_DB)
+          initialDelaySeconds: 5
+          periodSeconds: 5
+        startupProbe:
+          exec:
+            command:
+              - pg_isready
+              - -U
+              - $(POSTGRES_USER)
+              - -d
+              - $(POSTGRES_DB)
+          initialDelaySeconds: 5
+          periodSeconds: 5
+        readinessProbe:
+          exec:
+            command:
+              - pg_isready
+              - -U
+              - $(POSTGRES_USER)
+              - -d
+              - $(POSTGRES_DB)
+          initialDelaySeconds: 5
+          periodSeconds: 5
         volumeMounts:
           - name: db-data
             mountPath: /var/lib/postgresql/data/pgdata

@@ -39,3 +39,8 @@ The frontend tier exposes the static html page thorugh its port, and this deploy
 5. Rollout test: Changing the API image tag to a broken version, and then `rollout undo` to a specific older revision brings the app back in working condition.
 6. Scaling test: Scaling to N replicas of each tier, I see N endpoints for the service listed.
 7. Service Discovery Test: API service is discoverable from other pods created within this namespace.
+
+
+Some debugging tips I learnt:
+1. If a service is not accessible by the next service calling it, check if its a DNS issue. If not, check if the IP and port are configured correctly. 
+2. For StatefulSets, dont apply changes, rather replace them with new config files.
