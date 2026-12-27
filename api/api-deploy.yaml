@@ -19,6 +19,7 @@ spec:
         app: demo-notes-app
         role: api
     spec:
+      serviceAccountName: notes-service-account
       containers:
       - name: api
         image: flask-notes:v1.0

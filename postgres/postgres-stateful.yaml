@@ -20,6 +20,7 @@ spec:
         app: demo-notes-app
         role: postgres
     spec:
+      serviceAccountName: notes-service-account
       containers:
       - name: postgres
         image: postgres:16

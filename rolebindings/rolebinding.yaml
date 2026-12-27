@@ -1,0 +1,13 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: notes-rolebinding
+  namespace: notes
+subjects:
+- kind: ServiceAccount
+  name: notes-service-account
+  namespace: notes
+roleRef:
+  kind: Role
+  name: notes-role
+  apiGroup: rbac.authorization.k8s.io

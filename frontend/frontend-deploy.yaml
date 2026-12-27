@@ -19,6 +19,7 @@ spec:
         app: demo-notes-app
         role: frontend
     spec:
+      serviceAccountName: notes-service-account
       containers:
       - name: frontend
         image: notes-nginx:1.0
